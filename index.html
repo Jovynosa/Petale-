@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17080d">
+  <meta name="description" content="Thoughtfully arranged flowers for every little moment. Shop PETALÉ bouquets and make them your own.">
+  <title>PETALÉ — little things in bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style id="petale-final-refinement">
+    /* The final refinement keeps the uploaded flower photograph crisp and gives interior routes a compact editorial rhythm. */
+    #homeView .home-hero .hero-garden-bg{object-position:center!important;object-fit:contain!important;filter:none!important;animation:none!important}
+    #homeView .home-hero .hero-garden-overlay,#homeView .home-hero-media:after{display:none!important}
+    /* Keep the image panel stationary; the full photograph's black backdrop matches the hero. */
+    #homeView .home-hero-media{margin-left:0!important;background:#000!important;-webkit-mask-image:none!important;mask-image:none!important}
+    #homeView .home-hero-media:before{display:none!important;content:none!important}
+    #shopView,#collectionView,#occasionsView,#weddingsView,#customView,#trackView,#contactView,#accountView{min-height:0!important;padding-top:clamp(48px,4vw,64px)!important;padding-bottom:clamp(72px,8vw,112px)!important}
+    .inner-view .page-heading{margin-top:0!important;margin-bottom:36px!important}
+    .inner-view .page-heading h1{margin-top:10px!important;margin-bottom:14px!important}
+    #weddingsView .page-heading.centered{margin-bottom:40px!important}
+    .about-view{min-height:0!important;padding-top:clamp(48px,4vw,64px)!important;padding-bottom:clamp(72px,8vw,112px)!important;align-items:center!important}
+    .about-view .about-copy{margin:0!important}
+    .inquiry-form>label,.inquiry-form .form-row label,.custom-form>label,.custom-form .form-row label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;width:100%!important;font-size:13px!important;line-height:1.35!important}
+    .inquiry-form .form-row,.custom-form .form-row{grid-column:1/-1!important;width:100%!important}
+    .inquiry-form input,.inquiry-form select,.inquiry-form textarea,.custom-form input,.custom-form select,.custom-form textarea{display:block!important;width:100%!important;min-height:44px!important;padding:10px 12px!important;line-height:1.3!important}
+    .inquiry-form textarea,.custom-form textarea{min-height:136px!important;resize:vertical!important}
+    @keyframes petale-hero-settle{from{opacity:.55;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+    @media(max-width:640px){
+      #shopView,#collectionView,#occasionsView,#weddingsView,#customView,#trackView,#contactView,#accountView{padding-top:44px!important;padding-bottom:72px!important}
+      .about-view{padding-top:48px!important;padding-bottom:72px!important}
+      .inquiry-form>label,.inquiry-form .form-row label,.custom-form>label,.custom-form .form-row label{font-size:14px!important}
+      #homeView .home-hero .hero-garden-bg{object-position:center!important;object-fit:contain!important;filter:none!important}
+      #homeView .home-hero-media{margin-left:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+      #homeView .home-hero-media:before{display:none!important}
+    }
+
+    /* Targeted polish: keep the existing routes and controls, but make the account control,
+       wedding heading, package details, and staff tables legible at every breakpoint. */
+    .site-header #accountButton .account-mark,
+    .site-header #accountButton .account-mark:before,
+    .site-header #accountButton .account-mark:after{border-color:#f3dfd0!important}
+    .site-header #accountButton:hover .account-mark,
+    .site-header #accountButton:hover .account-mark:before,
+    .site-header #accountButton:hover .account-mark:after,
+    .site-header #accountButton:focus-visible .account-mark,
+    .site-header #accountButton:focus-visible .account-mark:before,
+    .site-header #accountButton:focus-visible .account-mark:after{border-color:#d3ac72!important}
+    .site-header #accountButton:focus-visible{outline:1px solid #d3ac72!important;outline-offset:4px!important}
+    #weddingsView .page-heading.centered{max-width:800px!important;margin:0 auto clamp(38px,5vw,58px)!important}
+    #weddingsView .page-heading.centered h1{font-size:clamp(50px,5.2vw,74px)!important;line-height:1.03!important;letter-spacing:-.045em!important;margin:12px auto 20px!important;max-width:760px!important}
+    #weddingsView .page-heading.centered>p{max-width:650px!important;margin:0 auto!important;line-height:1.65!important}
+    .wedding-package-dialog{max-width:560px!important}
+    .wedding-package-dialog p{color:#654b52!important;line-height:1.7!important}
+    .wedding-package-dialog .button{margin-top:18px!important}
+    body.admin-mode .admin-sidebar{background:#2b0d17!important;color:#f7eee4!important}
+    body.admin-mode .admin-sidebar .eyebrow,
+    body.admin-mode .admin-sidebar-note,
+    body.admin-mode .admin-connection,
+    body.admin-mode .admin-brand,
+    body.admin-mode .admin-brand small,
+    body.admin-mode .admin-exit,
+    body.admin-mode .admin-logout{color:#f7eee4!important}
+    body.admin-mode .admin-main{background:#f6ede4!important;color:#32111b!important}
+    body.admin-mode .admin-top h1,body.admin-mode .admin-panel h2{color:#32111b!important}
+    body.admin-mode .admin-top-note,body.admin-mode .admin-main .stat-card span{color:#654b52!important}
+    body.admin-mode .admin-main .stat-card,body.admin-mode .admin-panel{background:#fffaf4!important;border-color:rgba(87,26,43,.24)!important;color:#32111b!important}
+    body.admin-mode .admin-main .stat-card strong{color:#571a2b!important}
+    body.admin-mode .admin-action{color:#571a2b!important}
+    body.admin-mode .admin-table{color:#32111b!important}
+    body.admin-mode .admin-table th{color:#571a2b!important;border-bottom-color:rgba(87,26,43,.28)!important}
+    body.admin-mode .admin-table td{color:#42232c!important;border-bottom-color:rgba(87,26,43,.16)!important}
+    body.admin-mode .status-pill{background:#ead4bf!important;color:#35101a!important}
+    body.admin-mode .status-select,body.admin-mode .admin-input,body.admin-mode .admin-add-form input,body.admin-mode .admin-add-form select{color:#35101a!important;background:#fffaf2!important}
+    body.admin-mode .admin-add-form{background:#f2e1d3!important;color:#35101a!important}
+    @media(max-width:900px){
+      #weddingsView .page-heading.centered h1{font-size:clamp(46px,7vw,62px)!important}
+    }
+    @media(max-width:640px){
+      #weddingsView .page-heading.centered{margin-bottom:34px!important}
+      #weddingsView .page-heading.centered h1{font-size:clamp(43px,12vw,56px)!important;line-height:1.04!important;margin-bottom:16px!important}
+      #weddingsView .page-heading.centered>p{font-size:14px!important;line-height:1.55!important}
+    }
+    .inquiries-panel .admin-panel-heading{align-items:flex-start!important}
+    .inquiry-count{font-size:11px!important;color:#571a2b!important;white-space:nowrap!important;padding-top:6px!important}
+    .admin-inquiry-link{display:block!important;border:0!important;background:none!important;padding:0!important;color:#32111b!important;font:600 13px var(--sans)!important;text-align:left!important;cursor:pointer!important}
+    .admin-inquiry-link:hover{text-decoration:underline!important}
+    body.admin-mode .admin-table td small{display:block!important;color:#654b52!important;font-size:10px!important;margin-top:2px!important}
+    .inquiry-type{display:inline-block!important;border:1px solid rgba(87,26,43,.3)!important;border-radius:999px!important;padding:4px 8px!important;font-size:9px!important;letter-spacing:.04em!important;white-space:nowrap!important;color:#35101a!important;background:#ead4bf!important}
+    .inquiry-type-custom-bouquet{background:#eadfc7!important;color:#4a381b!important;border-color:rgba(137,102,43,.35)!important}
+    .inquiry-type-wedding{background:#e9d1db!important;color:#571a2b!important;border-color:rgba(87,26,43,.32)!important}
+    .inquiry-empty{padding:48px 20px!important;text-align:center!important;border:1px dashed rgba(87,26,43,.25)!important;color:#654b52!important}
+    .inquiry-empty strong{display:block!important;color:#32111b!important;font:500 26px var(--serif)!important;margin-bottom:8px!important}
+    .inquiry-empty p{margin:0!important}
+    .inquiry-error{padding:18px!important;background:#f4ddd8!important;color:#7b2d32!important;border:1px solid rgba(123,45,50,.24)!important}
+    .inquiry-dialog{max-width:680px!important}
+    .inquiry-detail-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;margin-bottom:18px!important}
+    .inquiry-detail-date{font-size:11px!important;color:#765f59!important;text-align:right!important}
+    .inquiry-dialog h2{font-size:38px!important;margin:0 0 4px!important}
+    .inquiry-detail-email{margin:0!important;color:#765f59!important}
+    .inquiry-detail-status{margin:24px 0!important;padding-top:18px!important;border-top:1px solid rgba(87,26,43,.18)!important}
+    .inquiry-detail-status label{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;color:#571a2b!important;font-size:12px!important}
+    .inquiry-detail-status select{min-width:160px!important;padding:9px 10px!important;border:1px solid rgba(87,26,43,.28)!important;background:#fffaf2!important;color:#35101a!important}
+    .inquiry-detail-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 24px!important;margin:20px 0!important}
+    .inquiry-detail-fields div{border-top:1px solid rgba(87,26,43,.14)!important;padding-top:8px!important}
+    .inquiry-detail-fields dt{font-size:9px!important;text-transform:uppercase!important;letter-spacing:.12em!important;color:#765f59!important}
+    .inquiry-detail-fields dd{margin:3px 0 0!important;color:#32111b!important;line-height:1.45!important}
+    .inquiry-detail-message{margin-top:22px!important;padding:16px!important;background:#f2e1d3!important;color:#32111b!important}
+    .inquiry-detail-message>span{display:block!important;font-size:9px!important;text-transform:uppercase!important;letter-spacing:.12em!important;color:#765f59!important;margin-bottom:8px!important}
+    .inquiry-detail-message p{white-space:pre-wrap!important;line-height:1.65!important;margin:0!important}
+    @media(max-width:640px){
+      .inquiries-panel .admin-panel-heading{display:block!important}
+      .inquiry-count{display:block!important;margin-top:8px!important}
+      .inquiry-dialog h2{font-size:32px!important}
+      .inquiry-detail-head{align-items:flex-start!important;flex-direction:column!important}
+      .inquiry-detail-date{text-align:left!important}
+      .inquiry-detail-fields{grid-template-columns:1fr!important}
+      .inquiry-detail-status label{align-items:stretch!important;flex-direction:column!important;gap:8px!important}
+      .inquiry-detail-status select{width:100%!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little note from us: each bouquet is made by hand</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Petalé home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>PETALÉ<small>flowers for little moments</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home" data-view="home">Home</a><a href="#shop" data-view="shop">Shop</a><a href="#occasions" data-view="occasions">Occasions</a><a href="#weddings" data-view="weddings">Weddings & Events</a><a href="#custom" data-view="custom">Custom bouquets</a><a href="#about" data-view="about">Our story</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button" id="accountButton" aria-label="Account"><span class="account-mark" aria-hidden="true"></span></button><button class="cart-button" id="cartButton" aria-label="Open shopping bag">Bag <span id="cartCount">0</span></button></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <section class="hero hero-garden home-hero">
+        <div class="home-hero-copy hero-copy">
+          <span class="eyebrow">flowers, made personal</span>
+          <h1>A little beauty <em>to hold close.</em></h1>
+          <p>Thoughtfully gathered blooms for life’s meaningful moments.</p>
+          <a class="button button-ivory" href="#shop">Explore the collection</a>
+        </div>
+        <div class="home-hero-media" aria-hidden="true">
+          <img class="hero-garden-bg" src="public/assets/garden/petale-dark-flowers.jpg" alt="">
+          <div class="hero-garden-overlay"></div>
+        </div>
+      </section>
+      <section class="section flower-categories home-collections"><div class="section-heading"><div><span class="eyebrow">shop by flower</span><h2>Find your <em>favorite.</em></h2></div><a class="text-link" href="#shop">All bouquets</a></div><div class="category-collection-grid" id="flowerCategoryGrid"></div></section>
+      <section class="home-feature home-petale-way"><div class="home-framed-photo"><img src="public/assets/products/dark-bouquets/plum-letter.jpg" alt="A sculptural plum and blush bouquet gathered with care"></div><div class="home-feature-copy"><span class="eyebrow">the petalé way</span><h2>Artful florals,<br><em>made to linger.</em></h2><p>Thoughtful designs, gathered with care and finished with an eye for timeless beauty.</p><a class="text-link" href="#about">Discover our story</a></div></section>
+      <section class="section home-occasions"><div class="section-heading"><div><span class="eyebrow">shop by occasion</span><h2>Flowers for <em>every feeling.</em></h2></div><a class="text-link" href="#occasions">See occasions</a></div><div class="home-occasion-grid" id="homeOccasionGrid"></div></section>
+      <section class="home-wedding-feature"><div class="home-wedding-image"><img src="public/assets/weddings/wedding-couture-dark.jpg" alt="A bride in lace couture carrying a dramatic burgundy bouquet"></div><div><span class="eyebrow">for the days you will remember</span><h2>A moment worth<br><em>remembering.</em></h2><p>Elegant flowers for weddings and special events, designed to bring your vision to life.</p><a class="button button-ivory" href="#weddings">Plan your flowers</a></div></section>
+      <section class="home-about"><div class="home-framed-photo home-about-photo"><img src="public/assets/products/dark-bouquets/noir-harvest.jpg" alt="A hand-tied bouquet of dark red and ivory blooms"></div><div class="home-feature-copy"><span class="eyebrow">a little about us</span><h2>Flowers for <em>little moments.</em></h2><p>Petalé is a flower ordering and shop-management concept built around thoughtful service, fresh availability, and a personal touch at every step.</p><a class="text-link" href="#about">Read our story</a></div></section>
+      <section class="home-newsletter"><span class="eyebrow">letters from the garden</span><h2>Stay close to the <em>season.</em></h2><p>New collections, seasonal blooms, and notes from the flower desk.</p><form id="homeNewsletterForm"><input type="email" placeholder="Enter your email address" aria-label="Email address" required><button class="button button-ivory" type="submit">Subscribe</button></form></section>
+    </section>
+
+    <section id="shopView" class="view inner-view"><div class="page-heading"><span class="eyebrow">the flower shop</span><h1>Find your <em>bouquet.</em></h1><p>Hand gathered, softly wrapped, ready to make somebody smile.</p><p class="pricing-note">Starter prices are for the project preview. Please confirm retail prices and stock with the flower shop.</p></div><div class="shop-tools"><div class="category-pills" id="categoryPills"></div><label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Find a little something" aria-label="Search bouquets"></label></div><div class="product-grid" id="shopGrid"></div></section>
+
+    <section id="collectionView" class="view inner-view"><div class="page-heading"><span class="eyebrow">the petalé collection</span><h1 id="collectionTitle">A soft little <em>collection.</em></h1><p id="collectionDescription"></p></div><div class="collection-back"><a class="text-link" href="#home">← Shop by flower</a></div><div class="product-grid" id="collectionGrid"></div></section>
+
+    <section id="occasionsView" class="view inner-view"><div class="page-heading"><span class="eyebrow">shop by occasion</span><h1>Flowers for <em>every feeling.</em></h1><p>Choose the moment, then find a bouquet that says it softly.</p></div><div class="occasion-grid" id="occasionGrid"></div><div class="product-grid" id="occasionProducts"></div></section>
+
+    <section id="weddingsView" class="view inner-view weddings-view"><div class="page-heading centered"><span class="eyebrow">weddings & events</span><h1>Flowers for your <em>yes.</em></h1><p>Romantic, airy floral styling inspired by Korean boutique bouquets and the way real celebrations feel.</p></div><div class="wedding-packages" id="weddingPackages"></div><div class="wedding-services"><span class="eyebrow">beyond the bouquet</span><h2>Thoughtful details, <em>all in bloom.</em></h2><div class="service-pills"><span>Bridal bouquets</span><span>Bridesmaid flowers</span><span>Ceremony styling</span><span>Reception arrangements</span><span>Table flowers</span><span>Bridal car décor</span></div></div><form class="inquiry-form" id="weddingInquiryForm"><div class="form-heading"><span class="eyebrow">tell us about your day</span><h2>Start a <em>conversation.</em></h2><p>We’ll reply with availability, ideas, and a tailored quotation.</p></div><div class="form-row"><label>Your name<input name="name" required></label><label>Email address<input name="email" type="email" required></label></div><div class="form-row"><label>Contact number<input name="phone" type="tel" required></label><label>Wedding date<input name="eventDate" type="date" required></label></div><div class="form-row"><label>Venue<input name="venue" required></label><label>Estimated budget<input name="budget" placeholder="e.g. ₱80,000"></label></div><label>Preferred flowers<input name="flowers" placeholder="Roses, lilies, peonies…"></label><label>Preferred color palette<input name="palette" placeholder="Blush, ivory, sage…"></label><label>Additional requests<textarea name="message" rows="4" placeholder="Tell us the feeling you want your flowers to have."></textarea></label><button class="button button-olive">Send wedding inquiry <span>↗</span></button></form></section>
+
+    <section id="customView" class="view inner-view custom-view"><div class="page-heading"><span class="eyebrow">made to feel like you</span><h1>Design a <em>custom bouquet.</em></h1><p>Tell us your colors, flowers, size, and budget. The shop will turn your notes into a considered proposal.</p></div><form class="inquiry-form custom-form" id="customBouquetForm"><div class="form-row"><label>Your name<input name="name" required></label><label>Email address<input name="email" type="email" required></label></div><div class="form-row"><label>Preferred flowers<input name="flowers" required placeholder="Roses, tulips, lilies…"></label><label>Color palette<input name="palette" required placeholder="Soft pink, cream, sage…"></label></div><div class="form-row"><label>Preferred size<select name="size"><option>Petite</option><option selected>Signature</option><option>Grand</option></select></label><label>Budget range<input name="budget" placeholder="e.g. ₱2,000–₱4,000"></label></div><label>Wrapping and ribbon wishes<textarea name="message" rows="4" placeholder="Lace wrap, ivory paper, satin bow…"></textarea></label><button class="button button-olive">Request my bouquet</button></form></section>
+
+    <section id="trackView" class="view inner-view"><div class="page-heading centered"><span class="eyebrow">a little update</span><h1>Where are your <em>flowers?</em></h1><p>Enter the order number from your confirmation and we’ll find it for you.</p></div><form class="track-form" id="trackForm"><input id="trackCode" required placeholder="e.g. PT-240518" aria-label="Order number"><button class="button button-olive">Find my order <span>↗</span></button></form><div id="trackResult" class="track-result"></div></section>
+
+    <section id="aboutView" class="view inner-view about-view"><div class="about-copy"><span class="eyebrow">a small flower shop with a big soft spot</span><h1>Flowers for<br>every little <em>moment.</em></h1><p>Petalé is a flower ordering and shop-management concept built around thoughtful service. We make it easy to choose a bouquet, personalize the little details, and follow its journey from our hands to theirs.</p><p>Our work is guided by care: clear order updates, fresh flower availability, and a personal touch at every step.</p><a href="#shop" class="button button-olive">Browse our garden <span>↗</span></a></div><img src="public/assets/editorial/dark-garden.jpg" alt="A dark botanical garden glowing with scattered blooms"></section>
+
+    <section id="contactView" class="view inner-view contact-view"><div class="page-heading"><span class="eyebrow">come say hello</span><h1>Contact <em>Petalé.</em></h1><p>Questions about a bouquet, delivery, or a celebration? We’re happy to help.</p></div><div class="contact-grid"><div class="contact-card"><span class="eyebrow">the flower desk</span><h2>Let’s make something <em>lovely.</em></h2><p>Customer care · hello@petale.local</p><p>Instagram · @petaleflowers</p><p>Studio visits by appointment · Metro Manila</p></div><form class="inquiry-form" id="contactForm"><label>Your name<input name="name" required></label><label>Email address<input name="email" type="email" required></label><label>How can we help?<textarea name="message" rows="5" required></textarea></label><button class="button button-olive">Send message <span>↗</span></button></form></div></section>
+
+    <section id="accountView" class="view inner-view"><div class="page-heading"><span class="eyebrow">your petalé account</span><h1>Your little <em>corner.</em></h1><p>Keep your flower details close and find your past and present orders.</p></div><div id="accountDetails" class="account-details"></div><div class="account-orders"><div class="section-heading"><div><span class="eyebrow">the journey so far</span><h2>Your <em>orders.</em></h2></div><button id="accountLogout" class="small-add">Sign out</button></div><div id="accountOrders"></div></div></section>
+
+    <section id="adminView" class="view admin-view"><aside class="admin-sidebar"><a class="admin-brand" href="/" aria-label="Return to Petalé storefront"><span class="brand-mark" aria-hidden="true"><i></i></span><span>PETALÉ<small>shop administration</small></span></a><div class="admin-sidebar-heading"><span class="eyebrow">atelier desk</span><span class="admin-sidebar-note">PETALÉ / STAFF</span></div><nav class="admin-nav" aria-label="Admin navigation"><button class="admin-tab active" data-admin-tab="overview"><span class="admin-nav-mark">01</span><span>Overview</span></button><button class="admin-tab" data-admin-tab="products"><span class="admin-nav-mark">02</span><span>Products</span></button><button class="admin-tab" data-admin-tab="orders"><span class="admin-nav-mark">03</span><span>Orders</span></button><button class="admin-tab" data-admin-tab="inventory"><span class="admin-nav-mark">04</span><span>Inventory</span></button><button class="admin-tab" data-admin-tab="customers"><span class="admin-nav-mark">05</span><span>Customers</span></button><button class="admin-tab" data-admin-tab="sales"><span class="admin-nav-mark">06</span><span>Sales records</span></button><button class="admin-tab" data-admin-tab="inquiries"><span class="admin-nav-mark">07</span><span>Inquiries</span></button></nav><div class="admin-sidebar-footer"><span class="admin-connection"><i></i> Shop desk · local preview</span><button class="admin-exit" id="adminExit">Return to storefront</button><button class="admin-logout" id="adminLogout">Sign out</button></div></aside><div class="admin-main"><header class="admin-top"><div><span class="eyebrow">PETALÉ / SHOP ADMINISTRATION</span><h1 id="adminTitle">Good morning, Shop</h1><p class="admin-top-note">A clear view of the bouquets, orders, and details waiting in the atelier.</p></div><span id="adminUser" class="admin-user">Shop Admin</span></header><div id="adminContent"></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>PETALÉ<small>flowers for little moments</small></span></a><p>Petalé floral atelier.</p></div><div><span class="footer-title">Wander around</span><a href="#shop">The flower shop</a><a href="#occasions">Shop by occasion</a><a href="#weddings">Weddings & events</a><a href="#track">Track an order</a></div><div><span class="footer-title">For the flower people</span><a href="#custom">Custom bouquets</a><a href="#about">Our story</a><a href="#contact">Contact us</a><a href="#admin" id="adminLink">Shop Admin</a></div><div class="footer-bottom">© 2026 PETALÉ Flower Shop <span>Studio ordering and fulfilment</span></div></footer>
+
+  <div class="overlay" id="productOverlay" aria-hidden="true"><section class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="detailName"><button class="close-button" data-close="productOverlay" aria-label="Close">×</button><div id="productDetail"></div></section></div>
+  <div class="overlay" id="cartOverlay" aria-hidden="true"><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><button class="close-button" data-close="cartOverlay" aria-label="Close">×</button><span class="eyebrow">saved for somebody special</span><h2 id="cartTitle">Your little <em>bag.</em></h2><div id="cartItems"></div><div class="cart-summary" id="cartSummary"></div><button class="button button-olive full-button" id="checkoutButton">On to checkout <span>↗</span></button></section></div>
+  <div class="overlay" id="checkoutOverlay" aria-hidden="true"><section class="form-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="close-button" data-close="checkoutOverlay" aria-label="Close">×</button><span class="eyebrow">almost there, flower friend</span><h2 id="checkoutTitle">Let’s send some <em>joy.</em></h2><form id="checkoutForm" class="stacked-form"><div class="form-row"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label></div><label>Email address<input name="email" type="email" autocomplete="email"></label><fieldset><legend>How should we get it there?</legend><label class="radio-option"><input type="radio" name="fulfillment" value="Delivery" checked> Delivery</label><label class="radio-option"><input type="radio" name="fulfillment" value="Pickup"> Pick-up</label></fieldset><label id="addressLabel">Delivery address<input name="address" autocomplete="street-address" required></label><div class="form-row"><label>Preferred date<input name="date" type="date" required></label><label>Preferred time<select name="time"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div><label>Little note for the shop<textarea name="notes" rows="3" placeholder="Anything we should know?"></textarea></label><div class="checkout-total" id="checkoutTotal"></div><button class="button button-olive full-button">Place my order</button></form></section></div>
+  <div class="overlay" id="authOverlay" aria-hidden="true"><section class="form-dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close-button" data-close="authOverlay" aria-label="Close">×</button><span class="eyebrow">welcome, flower friend</span><h2 id="authTitle">Your little <em>corner.</em></h2><div class="auth-switch"><button class="selected" data-auth-mode="login">Log in</button><button data-auth-mode="register">Create account</button></div><form id="authForm" class="stacked-form"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><label id="nameField" class="hidden">Your name<input name="name" autocomplete="name"></label><button class="button button-olive full-button" id="authSubmit">Log in <span>↗</span></button><p class="form-hint" id="authHint">Shop staff? Use your admin account to open the shop desk.</p></form></section></div>
+  <div class="overlay" id="weddingPackageOverlay" aria-hidden="true"><section class="form-dialog wedding-package-dialog" role="dialog" aria-modal="true" aria-labelledby="weddingPackageTitle"><button class="close-button" data-close="weddingPackageOverlay" aria-label="Close package details">×</button><span class="eyebrow" id="weddingPackagePrice"></span><h2 id="weddingPackageTitle">Wedding package</h2><p id="weddingPackageCopy"></p><a class="button button-olive" id="weddingPackageInquiry" href="#weddings">Ask about this package <span>↗</span></a></section></div>
+  <div class="overlay" id="inquiryOverlay" aria-hidden="true"><section class="form-dialog inquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiryDetailTitle"><button class="close-button" data-close="inquiryOverlay" aria-label="Close inquiry details">×</button><div id="inquiryDetail"></div></section></div>
+  <div class="overlay" id="editProductOverlay" aria-hidden="true"><section class="form-dialog" role="dialog" aria-modal="true" aria-labelledby="editProductTitle"><button class="close-button" data-close="editProductOverlay" aria-label="Close">×</button><span class="eyebrow">the shop desk</span><h2 id="editProductTitle">Tend this <em>bloom.</em></h2><form id="editProductForm" class="stacked-form"><input name="id" type="hidden"><label>Bouquet name<input name="name" required></label><div class="form-row"><label>Category<select name="category"><option>Soft & sweet</option><option>Garden mixes</option><option>Lilies & roses</option></select></label><label>Price in pesos<input name="price" type="number" min="0" required></label></div><div class="form-row"><label>Available stock<input name="stock" type="number" min="0" required></label><label>Bouquet photo<select name="image"></select></label></div><label>Description<textarea name="description" rows="3" maxlength="600"></textarea></label><button class="button button-olive full-button">Save bouquet changes <span>↗</span></button></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js?v=20261126" defer></script>
+</body>
+</html>
