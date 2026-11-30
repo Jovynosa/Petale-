@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "start:deploy": "node scripts/init-db.js && node scripts/seed-admin.js && node server.js",
     "seed:admin": "node scripts/seed-admin.js"
   },
   "dependencies": {

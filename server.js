@@ -7,7 +7,8 @@ const bcrypt = require('bcryptjs');
 const mysql = require('mysql2/promise');
 
 const app = express();
-const pool = mysql.createPool({host:process.env.DB_HOST||'127.0.0.1',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',database:process.env.DB_NAME||'petale',waitForConnections:true,connectionLimit:10,queueLimit:0,decimalNumbers:true,dateStrings:true});
+if(process.env.NODE_ENV==='production'&&String(process.env.SESSION_SECRET||'').length<32)throw new Error('Set SESSION_SECRET to a unique value with at least 32 characters in production.');
+const pool = mysql.createPool({host:process.env.DB_HOST||process.env.MYSQLHOST||'127.0.0.1',port:Number(process.env.DB_PORT||process.env.MYSQLPORT||3306),user:process.env.DB_USER||process.env.MYSQLUSER||'root',password:process.env.DB_PASSWORD||process.env.MYSQLPASSWORD||'',database:process.env.DB_NAME||process.env.MYSQLDATABASE||'petale',waitForConnections:true,connectionLimit:10,queueLimit:0,decimalNumbers:true,dateStrings:true});
 app.disable('x-powered-by');
 app.use(express.json({limit:'1mb'}));
 app.use(session({name:'petale.sid',secret:process.env.SESSION_SECRET||'change-this-local-petale-session-secret',resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:1000*60*60*8}}));

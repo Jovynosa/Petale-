@@ -36,6 +36,20 @@ Requirements: Node.js 18+ and MySQL 8+.
 
 4. Open `http://localhost:3000`.
 
+## Deploy with Railway
+
+The project includes `railway.json` for the Node service. In a Railway project, create a MySQL service and connect the GitHub repository as a separate app service. Add these app-service variables using Railway's references to the MySQL service:
+
+```text
+MYSQLHOST=${{MySQL.MYSQLHOST}}
+MYSQLPORT=${{MySQL.MYSQLPORT}}
+MYSQLUSER=${{MySQL.MYSQLUSER}}
+MYSQLPASSWORD=${{MySQL.MYSQLPASSWORD}}
+MYSQLDATABASE=${{MySQL.MYSQLDATABASE}}
+```
+
+Set `NODE_ENV=production`, a unique `SESSION_SECRET` with at least 32 random characters, `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` of at least 12 characters. Keep these values in Railway's private Variables panel, never in GitHub. The deployment command initializes the schema and starter catalog, creates or updates the shop admin, and starts the app. The `/api/health` endpoint is used for the service health check.
+
 For a static VS Code Live Server preview, open `index.html` at the Live Server URL. The catalog and inquiry forms still render, but database-backed orders, accounts, admin actions, and inquiry persistence require the Express server and MySQL.
 
 If MySQL is not connected, the storefront still opens with the supplied bouquet catalog. Orders, registration, and shop management then use this browser’s local storage as a presentation/demo mode; they are not shared with other devices. Connect MySQL for shared, persistent data. A demo-only browser admin login is `admin@petale.local` / `PetaleAdmin!2026`; configure a real account with `.env` and `npm run seed:admin` before using the database-backed admin desk.
